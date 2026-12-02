@@ -60,6 +60,7 @@
            padding: 12px; font-size: 13px; color: rgba(244,241,234,.8); background-size: cover; background-position: center; }
   .photo:nth-child(1) { background-color: var(--forest); }
   .photo:nth-child(2) { background-color: var(--sage); }
+  .photo.has-img { box-shadow: inset 0 -48px 40px -20px rgba(20,38,29,.65); color: var(--snow); }
 
   /* Signup */
   .signup form { display: flex; gap: 10px; margin-top: 36px; flex-wrap: wrap; }
@@ -137,7 +138,7 @@
       <div class="photos">
         <!-- TODO: drop photos in img/ and set style="background-image:url(img/1915.jpg)" -->
         <div class="photo">Placeholder: 1915 photo</div>
-        <div class="photo">Placeholder: 1991 photo</div>
+        <div class="photo has-img" style="background-image:url(img/1991.jpg)">1991</div>
       </div>
     </div>
   </section>
