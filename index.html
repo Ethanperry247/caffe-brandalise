@@ -163,14 +163,13 @@
 <footer>
   <div class="wrap"><div class="row">
     <span>Caffè Brandalise</span>
-    <span><a id="wholesale-link" href="#">Wholesale</a> · <a href="https://instagram.com/" id="ig-link">Instagram</a></span>
+    <span><a id="wholesale-link" href="#">Wholesale</a></span>
   </div></div>
 </footer>
 
 <script>
   // ---- Edit these ----------------------------------------------------------
   const EMAIL = "hello@caffebrandalise.com";     // TODO: confirm this inbox exists
-  const INSTAGRAM = "https://instagram.com/";     // TODO: your handle
   // --------------------------------------------------------------------------
 
   const $ = (s) => document.querySelector(s);
@@ -178,7 +177,6 @@
     `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   $("#wholesale-link").href = mail("Wholesale inquiry", "");
-  $("#ig-link").href = INSTAGRAM;
 
   // Signup: no backend yet, so it opens an email. Swap for Buttondown/Formspree later.
   $("#signup-form").addEventListener("submit", (e) => {
