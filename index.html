@@ -28,9 +28,6 @@
   .btn { display: inline-block; background: var(--clay); color: var(--ink); font: 500 16px var(--sans);
          padding: 12px 26px; border-radius: 999px; border: 0; cursor: pointer; transition: filter .15s; }
   .btn:hover { filter: brightness(1.08); }
-  .pill { font: 500 14px var(--sans); padding: 5px 15px; border-radius: 999px; border: 1px solid currentColor;
-          background: transparent; color: inherit; cursor: pointer; }
-  .pill:hover { background: rgba(127,127,127,.12); }
 
   /* Hero */
   .hero { position: relative; background: linear-gradient(180deg, var(--night) 0%, var(--pine) 70%); color: var(--snow); overflow: hidden; }
@@ -48,17 +45,10 @@
   section { padding: 72px 0; }
   .section-head h2 { font-size: clamp(36px, 5vw, 52px); line-height: 1.1; }
   .section-head p { color: var(--lichen); max-width: 500px; margin-top: 8px; }
-  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 40px; }
-  .card { background: #fff; border: 1px solid var(--fog); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; }
-  .bag { position: relative; aspect-ratio: 3 / 4; border-radius: 4px; overflow: hidden; color: var(--snow);
-         border-top: 9px solid rgba(0,0,0,.22); text-align: center; }
-  .bag .brand { font: 400 12px var(--serif); margin-top: 16px; opacity: .9; }
-  .bag svg { position: absolute; left: 8%; right: 8%; width: 84%; bottom: 26%; }
-  .bag .name { position: absolute; left: 0; right: 0; bottom: 14px; font: 400 22px var(--serif); }
-  .card h3 { font-size: 24px; margin-top: 12px; }
-  .card .desc { color: var(--lichen); font-size: 14px; line-height: 1.55; flex: 1; }
-  .card .buy { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
-  .card .price { font-weight: 500; font-size: 17px; }
+  .soon { margin-top: 36px; background: #fff; border: 1px solid var(--fog); border-radius: 6px; padding: 32px;
+          display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .soon .tag { font: 500 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--clay); }
+  .soon p { font: 400 24px/1.35 var(--serif); max-width: 520px; margin-top: 6px; }
 
   /* Story */
   .story { background: var(--pine); color: var(--snow); padding: 88px 0; }
@@ -82,31 +72,13 @@
                  color: var(--lichen); font-size: 15px; flex-wrap: wrap; gap: 12px; }
   footer a:hover { color: var(--ink); }
 
-  /* Bag drawer */
-  .scrim { position: fixed; inset: 0; background: rgba(20,38,29,.45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
-  .drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(380px, 100%); background: var(--mist); z-index: 11;
-            transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column; padding: 24px; }
-  body.bag-open .scrim { opacity: 1; pointer-events: auto; }
-  body.bag-open .drawer { transform: none; }
-  .drawer header { display: flex; justify-content: space-between; align-items: center; }
-  .drawer h2 { font-size: 30px; }
-  .drawer ul { list-style: none; margin: 20px 0; flex: 1; overflow: auto; }
-  .drawer li { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--fog); }
-  .drawer li .qty { display: flex; align-items: center; gap: 10px; }
-  .drawer li .qty button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--fog); background: #fff; cursor: pointer; font-size: 15px; color: var(--ink); }
-  .drawer .total { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 14px; }
-  .drawer .btn { width: 100%; text-align: center; }
-  .drawer .empty { color: var(--lichen); }
-
   @media (max-width: 880px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
     .story .wrap { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     nav .links a { display: none; }
     .hero-copy { padding: 56px 0 180px; }
     .mountains { height: 200px; }
-    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   }
 </style>
 </head>
@@ -119,13 +91,12 @@
       <div class="links">
         <a href="#coffee">Coffee</a>
         <a href="#story">Story</a>
-        <button class="pill" id="bag-btn" type="button">Bag (0)</button>
       </div>
     </nav>
     <div class="hero-copy">
       <h1>Roasted slowly.<em>Named for home.</em></h1>
       <p>Small-batch coffee from a family that has called the Dolomite foothills home for generations.</p>
-      <a class="btn" href="#coffee">Shop the coffee</a>
+      <a class="btn" href="#coffee">Shop Coffee</a>
     </div>
   </div>
   <svg class="mountains" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
@@ -145,7 +116,13 @@
         <h2>Five peaks, five roasts.</h2>
         <p>Every blend takes its name from a mountain, river, or trail near Feltre and Belluno.</p>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="soon">
+        <div>
+          <span class="tag">Coming soon</span>
+          <p>Our first roasts are almost ready. Join the list and we'll tell you the day they're out.</p>
+        </div>
+        <a class="btn" href="#signup">Get notified</a>
+      </div>
     </div>
   </section>
 
@@ -187,84 +164,19 @@
   </div></div>
 </footer>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Your bag">
-  <header><h2>Your bag</h2><button class="pill" id="bag-close" type="button">Close</button></header>
-  <ul id="bag-list"></ul>
-  <div class="total"><span>Total</span><span id="bag-total">$0</span></div>
-  <a class="btn" id="checkout" href="#">Send order</a>
-  <p class="note">Opens an email with your order. We'll reply to confirm and arrange payment and pickup or shipping.</p>
-</aside>
-
 <script>
   // ---- Edit these ----------------------------------------------------------
   const EMAIL = "hello@caffebrandalise.com";     // TODO: confirm this inbox exists
   const INSTAGRAM = "https://instagram.com/";     // TODO: your handle
-  const COFFEES = [
-    { name: "Ardo",     color: "#5A2E22", price: 18, desc: "Darkest roast. Dark chocolate, toasted nut.",
-      peak: "M0 70 L22 42 L38 50 L52 8 L70 46 L84 34 L100 70Z" },
-    { name: "Piave",    color: "#3F6652", price: 17, desc: "The house blend. Caramel, cocoa.",
-      peak: "M0 70 L18 52 L30 58 L52 28 L72 50 L100 42 L100 70Z" },
-    { name: "Pavione",  color: "#4B6577", price: 22, desc: "Single origin. Citrus, floral, honey.",
-      peak: "M0 70 L34 30 L46 42 L64 10 L100 70Z" },
-    { name: "Sentiero", color: "#A8643F", price: 17, desc: "Medium and mellow. Almond, brown sugar.",
-      peak: "M0 70 L14 60 L26 64 L52 42 L66 50 L100 20 L100 70Z" },
-    { name: "Alta Via", color: "#7C6E45", price: 20, desc: "Seasonal blend. Changes each release.",
-      peak: "M0 70 L14 56 L24 60 L42 30 L58 52 L74 26 L100 46 L100 70Z" },
-  ];
   // --------------------------------------------------------------------------
 
   const $ = (s) => document.querySelector(s);
-  const money = (n) => "$" + n.toFixed(n % 1 ? 2 : 0);
   const mail = (subject, body) =>
     `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   $("#contact-link").href = mail("Hello", "");
   $("#wholesale-link").href = mail("Wholesale inquiry", "");
   $("#ig-link").href = INSTAGRAM;
-
-  $("#grid").innerHTML = COFFEES.map((c, i) => `
-    <article class="card">
-      <div class="bag" style="background:${c.color}">
-        <div class="brand">Caffè Brandalise</div>
-        <svg viewBox="0 0 100 70" aria-hidden="true"><path d="${c.peak}" fill="#fff" fill-opacity=".3"/></svg>
-        <div class="name">${c.name}</div>
-      </div>
-      <h3>${c.name}</h3>
-      <p class="desc">${c.desc}</p>
-      <div class="buy"><span class="price">${money(c.price)}</span>
-        <button class="pill" type="button" data-add="${i}">Add</button></div>
-    </article>`).join("");
-
-  // Bag: kept in this browser only; checkout is an email order.
-  let bag = JSON.parse(localStorage.getItem("cb-bag") || "{}");
-  const save = () => { localStorage.setItem("cb-bag", JSON.stringify(bag)); render(); };
-  function render() {
-    const items = Object.entries(bag).filter(([, q]) => q > 0);
-    const count = items.reduce((a, [, q]) => a + q, 0);
-    const total = items.reduce((a, [i, q]) => a + COFFEES[i].price * q, 0);
-    $("#bag-btn").textContent = `Bag (${count})`;
-    $("#bag-total").textContent = money(total);
-    $("#bag-list").innerHTML = items.length ? items.map(([i, q]) => `
-      <li><span>${COFFEES[i].name}<br><small style="color:var(--lichen)">${money(COFFEES[i].price)} each</small></span>
-        <span class="qty"><button data-dec="${i}" aria-label="Remove one">−</button>${q}<button data-add="${i}" aria-label="Add one">+</button></span></li>`).join("")
-      : `<li class="empty">Your bag is empty.</li>`;
-    const lines = items.map(([i, q]) => `${q} × ${COFFEES[i].name} (${money(COFFEES[i].price)})`).join("\n");
-    $("#checkout").href = mail("Coffee order",
-      `Hi! I'd like to order:\n\n${lines}\n\nTotal: ${money(total)}\n\nName:\nPickup or shipping address:\n`);
-    $("#checkout").style.opacity = items.length ? 1 : .5;
-    $("#checkout").style.pointerEvents = items.length ? "auto" : "none";
-  }
-  document.addEventListener("click", (e) => {
-    const add = e.target.closest("[data-add]"), dec = e.target.closest("[data-dec]");
-    if (add) { const i = add.dataset.add; bag[i] = (bag[i] || 0) + 1; save();
-               if (add.classList.contains("pill")) { add.textContent = "Added"; setTimeout(() => add.textContent = "Add", 900); } }
-    if (dec) { const i = dec.dataset.dec; bag[i] = Math.max(0, (bag[i] || 0) - 1); save(); }
-  });
-  const open = (v) => document.body.classList.toggle("bag-open", v);
-  $("#bag-btn").onclick = () => open(true);
-  $("#bag-close").onclick = $("#scrim").onclick = () => open(false);
-  document.addEventListener("keydown", (e) => e.key === "Escape" && open(false));
 
   // Signup: no backend yet, so it opens an email. Swap for Buttondown/Formspree later.
   $("#signup-form").addEventListener("submit", (e) => {
@@ -274,7 +186,6 @@
     $("#signup-note").textContent = "Thanks! Send the email that just opened and you're on the list.";
   });
 
-  render();
 </script>
 </body>
 </html>
