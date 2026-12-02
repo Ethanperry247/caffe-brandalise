@@ -6,7 +6,9 @@
 <title>Caffè Brandalise · Small-batch coffee</title>
 <meta name="description" content="Small-batch coffee from a family that has called the Dolomite foothills home for generations.">
 <meta name="theme-color" content="#14261D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F3A2E'/%3E%3Cpath d='M4 25 L12 13 L16 18 L21 9 L28 25Z' fill='%233F6652'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -32,7 +34,8 @@
   /* Hero */
   .hero { position: relative; background: linear-gradient(180deg, var(--night) 0%, var(--pine) 70%); color: var(--snow); overflow: hidden; }
   nav { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; position: relative; z-index: 2; }
-  .logo { font-size: 25px; }
+  .logo { font-size: 25px; display: flex; align-items: center; gap: 10px; }
+  .logo img { height: 31px; width: auto; }
   nav .links { display: flex; align-items: center; gap: 22px; font-size: 15px; }
   nav .links a:hover { color: var(--apricot); }
   .hero-copy { position: relative; z-index: 2; padding: 84px 0 230px; }
@@ -89,7 +92,7 @@
 <header class="hero">
   <div class="wrap">
     <nav>
-      <a class="logo" href="#">Caffè Brandalise</a>
+      <a class="logo" href="#"><img src="brand/logo/mark-clay.svg" alt="" width="40" height="31">Caffè Brandalise</a>
       <div class="links">
         <a href="#coffee">Coffee</a>
         <a href="#story">Story</a>
