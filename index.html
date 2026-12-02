@@ -54,7 +54,8 @@
   .story { background: var(--pine); color: var(--snow); padding: 88px 0; }
   .story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   .story h2 { font-size: clamp(36px, 5vw, 52px); line-height: 1.08; }
-  .story p { color: rgba(244,241,234,.85); margin: 22px 0 28px; }
+  .story p { color: rgba(244,241,234,.85); margin-top: 18px; }
+  .story p:last-of-type { margin-bottom: 28px; }
   .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .photo { aspect-ratio: 3 / 2; border: 1px solid rgba(255,255,255,.08); display: flex; align-items: flex-end;
            padding: 12px; font-size: 13px; color: rgba(244,241,234,.8); background-size: cover; background-position: center; }
@@ -131,13 +132,14 @@
     <div class="wrap">
       <div>
         <h2>The house on the hillside.</h2>
-        <!-- TODO: replace with the family story -->
-        <p>Placeholder story: a few lines about the house in Feltre, the photo from 1915, and the two of you roasting together today.</p>
+        <!-- Interim story: confirmed facts only. Expand after talking with Dad / the family history book. -->
+        <p>Caffè Brandalise carries our family's name, and our family's house on the hillside near Feltre, in the Belluno Dolomites. One photo from around 1915, another from 1991. Same house, same mountains, a few generations apart.</p>
+        <p>Today a father and son roast together in small batches, and every blend is named for a peak, river or trail near that house. There's a lot more to this story, and we're still gathering it.</p>
         <a class="btn" href="#signup">Follow the story</a>
       </div>
       <div class="photos">
         <!-- TODO: drop photos in img/ and set style="background-image:url(img/1915.jpg)" -->
-        <div class="photo has-img" style="background-image:url(img/1915.jpg)">1915</div>
+        <div class="photo has-img" style="background-image:url(img/1915.jpg)">c. 1915</div>
         <div class="photo has-img" style="background-image:url(img/1991.jpg)">1991</div>
       </div>
     </div>
