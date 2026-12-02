@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean mountain E · variants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --pine:#1F3A2E; --night:#14261D; --forest:#2C4C3C; --sage:#3F6652; --ink:#1E2A24;
+          --mist:#EEF0EA; --snow:#F4F1EA; --clay:#C9743F; --apricot:#E8B48A; --lichen:#5E6A63; --fog:#D3D8CF; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--mist); color: var(--ink); font: 400 15px/1.55 Inter, system-ui, sans-serif; padding: 48px 24px 80px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1, h2, .word { font-family: Fraunces, Georgia, serif; font-weight: 400; }
+  h1 { font-size: 44px; }
+  .lede { color: var(--lichen); margin: 6px 0 40px; max-width: 620px; }
+  .variant { background: #fff; border: 1px solid var(--fog); border-radius: 8px; margin-bottom: 22px; display: grid;
+             grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .panel { padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+  .panel.dark { background: var(--pine); color: var(--snow);
+    --bean: var(--clay); --crease: var(--pine); --top: var(--night); --low: var(--sage); --l1: var(--forest); --l2: var(--sage); --l3: var(--clay); --line: var(--snow); --dot: var(--apricot); --sun: var(--snow); }
+  .panel.light {
+    --bean: var(--pine); --crease: var(--mist); --top: var(--pine); --low: var(--sage); --l1: var(--forest); --l2: var(--sage); --l3: var(--clay); --line: var(--pine); --dot: var(--clay); --sun: var(--clay); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .head h2 { font-size: 26px; }
+  .head .id { font: 500 12px Inter; letter-spacing: .1em; color: var(--clay); }
+  .note { color: var(--lichen); font-size: 14px; max-width: 420px; }
+  .sizes { display: flex; align-items: flex-end; gap: 22px; }
+  .lockup { display: flex; align-items: center; gap: 10px; }
+  .word { font-size: 25px; }
+  @media (max-width: 760px) { .variant { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bean mountain: option E variants</h1>
+  <p class="lede">All six use a proper bean outline (fuller ends, a slightly flatter belly) instead of a plain oval, and an S-shaped crease with a peak. Shown at 140, 64 and 32&nbsp;px, next to the wordmark, on light and dark. <a href="bean-mountain.html" style="color:var(--clay)">All six first options</a></p>
+  <div id="list"></div>
+</div>
+
+<script>
+  // Bean outline: fuller ends, slightly flatter belly; tilted.
+  const BEAN = '<path d="M9 53 C8 33 30 20 54 21 C77 22 93 34 92 50 C91 69 71 80 48 79 C25 78 10 70 9 53Z"/>';
+  const T = 'transform="rotate(-16 50 50)"';
+  const S1 = "M8 58 C24 62 36 58 47 32 L57 47 C66 40 80 40 93 45";           // original E
+  const S2 = "M8 58 C20 61 30 58 38 40 L45 50 L53 30 L62 46 C70 40 82 40 93 45"; // two peaks
+  const S3 = "M8 60 C26 64 38 58 47 34 L56 46 C64 38 80 38 93 43";           // softer valley
+  // Tapered crease (filled): thin at the tips, thickest at the peak, like a real bean's split.
+  const TAPER = "M8 58 C24 61 36 57 47 30 L57 45 C66 38 80 38 93 45 C80 43 68 45 58 57 L47 44 C39 63 25 67 8 58Z";
+  let uid = 0;
+  const clip = (body) => { const id = "c" + (++uid);
+    return `<defs><clipPath id="${id}">${BEAN}</clipPath></defs><g clip-path="url(#${id})">${body}</g>`; };
+  const line = (d, w = 5) => clip(`<path d="${d}" fill="none" stroke="var(--crease)" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`);
+  const solid = (inner) => `<g ${T}><g fill="var(--bean)">${BEAN}</g>${inner}</g>`;
+
+  const VARIANTS = [
+    { id: "E1", name: "Refined", note: "Option E as it was, on the new bean outline. The baseline to compare the rest against.",
+      svg: () => solid(line(S1)) },
+    { id: "E2", name: "Tapered crease", note: "The crease is a filled shape, hairline at the tips and widest at the peak, the way a real bean's split looks. The most natural and the most 'coffee'.",
+      svg: () => solid(clip(`<path d="${TAPER}" fill="var(--crease)"/>`)) },
+    { id: "E3", name: "Two peaks", note: "Two summits in the crease, a nod to the Vette Feltrine range rather than a single mountain. A little more 'mountain' and a little less clean.",
+      svg: () => solid(line(S2, 4.5)) },
+    { id: "E4", name: "Split halves", note: "The crease is a gap that splits the bean into two pieces. Bold, graphic, and the strongest at 32 px; stamps and cuts well.",
+      svg: () => `<g ${T}>${clip(`<g fill="var(--bean)"><path d="${S3} L100 0 L0 0Z" transform="translate(0,-2.2)"/><path d="${S3} L100 100 L0 100Z" transform="translate(0,2.2)"/></g>`)}</g>` },
+    { id: "E5", name: "Two-tone", note: "The upper half is the bean color and the lower half is sage, split by the S-ridge: a landscape inside a bean, but quieter than option B.",
+      svg: () => `<g ${T}>${clip(`<rect width="100" height="100" fill="var(--bean)"/><path d="${S3} L100 100 L0 100Z" fill="var(--low)"/>`)}${line(S3, 2.5)}</g>` },
+    { id: "E6", name: "With sun", note: "Refined E plus a small sun over the far slope. Warmer and friendlier; the sun drops out cleanly when only one color is available.",
+      svg: () => solid(line(S1)) .replace(/<\/g>$/, `<circle cx="71" cy="32.5" r="4.5" fill="var(--sun)"/></g>`) },
+  ];
+
+  const mark = (v, px) => `<svg width="${px}" height="${px}" viewBox="0 0 100 100" aria-hidden="true">${v.svg()}</svg>`;
+  const panel = (v, tone) => `
+    <div class="panel ${tone}">
+      ${tone === "light" ? `<div class="head"><h2>${v.name}</h2><span class="id">OPTION ${v.id}</span></div><p class="note">${v.note}</p>` : ""}
+      <div class="sizes">${mark(v, 140)}${mark(v, 64)}${mark(v, 32)}</div>
+      <div class="lockup">${mark(v, 40)}<span class="word">Caffè Brandalise</span></div>
+    </div>`;
+  document.getElementById("list").innerHTML = VARIANTS.map(v =>
+    `<section class="variant">${panel(v, "light")}${panel(v, "dark")}</section>`).join("");
+</script>
+</body>
+</html>
